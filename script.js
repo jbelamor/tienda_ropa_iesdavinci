@@ -1,66 +1,64 @@
-var product_id = 0;
-var array_productos = [];
+let product_id = 0;
+let array_productos = [];
 
 class Product {
-    constructor(nombre) {
+    constructor(nombre, precio, ruta_imagen="static/img/products/no_image.jpg") {
         this.id = ++product_id;
         this.nombre = nombre;
+        this.precio = precio;
+        this.ruta_imagen = ruta_imagen;
     }
 }
 
-function print_products () {
-    var lista = document.getElementById('tabla_productos');
-    // lista.innerHTML = '<tr><th>ID</th><th>Nombre</th></tr>'
-    for (var i = 0; i <array_productos.length; i++) {
-        //Create elements
-        var new_row_element = document.createElement('tr');
-        var new_td_element_id = document.createElement('td');
-        var new_td_element_nombre = document.createElement('td');
-        
-        //Assign contents
-        new_td_element_id.textContent = array_productos[i].id;
-        new_td_element_nombre.textContent = array_productos[i].nombre;
-        
-        //append children
-        new_row_element.appendChild(new_td_element_id);
-        new_row_element.appendChild(new_td_element_nombre);
-    }
-    lista.appendChild(new_row_element);
+function crear_tarjeta(producto) {
+	//crear columna tarjeta
+	const card_col = document.createElement('div');
+	card_col.classList = "col-12 col-md-6 col-lg-4";
+
+	//crear tarjeta
+	const card = document.createElement('div');
+	card.classList = "card";
+
+	//crear imagen
+	const imagen = document.createElement('img');
+	imagen.classList = "card-img-top";
+	imagen.src = producto.ruta_imagen;
+
+	//crear body card
+	const card_body = document.createElement('div');
+	card_body.classList = "card-body";
+
+	//crear h5
+	const name_card = document.createElement('h5');
+    name_card.classList.add("card-title");
+	name_card.textContent = producto.nombre;
+
+	//crear precio
+	const precio = document.createElement('p');
+	precio.textContent = producto.precio;
+
+	//crear boton
+	const boton = document.createElement('a');
+	boton.classList.add("btn", "btn-primary");
+	boton.textContent = "Comprar";
+    boton.href = "#";
+
+	card_body.append(name_card, precio, boton);
+	card.append(imagen, card_body);
+	card_col.append(card)
+
+	return(card_col);
 }
 
-function add_product() {
-    var nombre = document.getElementById('nombre').value;
-    var new_product = new Product(nombre);
-    array_productos.push(new_product);
+const product1 = new Product("Camiseta", 50)
+const product2 = new Product("Pantalón baggie", 55)
+const product3 = new Product("Zapatillas para correr mucho", 150)
 
-    print_products();
+array_productos = [product1, product2, product3]
+const row_products = document.querySelector("#lista_productos .row");
+
+for (product of array_productos) {
+    const new_card = crear_tarjeta(product);
+    row_products.append(new_card);
 }
 
-function add_product_old() {
-    var id = document.getElementById('id').value;
-    var nombre = document.getElementById('nombre').value;
-
-    var lista = document.getElementById('tabla_productos');
-    
-    //Create elements
-    var new_row_element = document.createElement('tr');
-    var new_td_element_id = document.createElement('td');
-    var new_td_element_nombre = document.createElement('td');
-    
-    //Assign contents
-    new_td_element_id.textContent = id;
-    new_td_element_nombre.textContent = nombre;
-    
-    //append children
-    new_row_element.appendChild(new_td_element_id);
-    new_row_element.appendChild(new_td_element_nombre);
-    
-    lista.appendChild(new_row_element);
-}
-
-document.addEventListener('click', function(event) {
-    event.preventDefault();
-    if (event.target.id === 'btn') {
-        add_product();
-    }
-})

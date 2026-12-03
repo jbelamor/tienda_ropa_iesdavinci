@@ -10,6 +10,7 @@ class Product {
 
 function print_products () {
     var lista = document.getElementById('tabla_productos');
+    // lista.innerHTML = '<tr><th>ID</th><th>Nombre</th></tr>'
     for (var i = 0; i <array_productos.length; i++) {
         //Create elements
         var new_row_element = document.createElement('tr');

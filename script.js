@@ -5,7 +5,7 @@ class Product {
     constructor(nombre, precio, ruta_imagen="static/img/products/no_image.jpg") {
         this.id = ++product_id;
         this.nombre = nombre;
-        this.precio = precio;
+        this.precio = precio.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
         this.ruta_imagen = ruta_imagen;
     }
 }

@@ -13,20 +13,20 @@ class Product {
 function crear_tarjeta(producto) {
 	//crear columna tarjeta
 	const card_col = document.createElement('div');
-	card_col.classList = "col-12 col-md-6 col-lg-4";
+	card_col.classList.add("col-12", "col-md-6", "col-lg-4");
 
 	//crear tarjeta
 	const card = document.createElement('div');
-	card.classList = "card";
+	card.classList.add("card");
 
 	//crear imagen
 	const imagen = document.createElement('img');
-	imagen.classList = "card-img-top";
+	imagen.classList.add("card-img-top");
 	imagen.src = producto.ruta_imagen;
 
 	//crear body card
 	const card_body = document.createElement('div');
-	card_body.classList = "card-body";
+	card_body.classList.add("card-body");
 
 	//crear h5
 	const name_card = document.createElement('h5');
@@ -35,6 +35,7 @@ function crear_tarjeta(producto) {
 
 	//crear precio
 	const precio = document.createElement('p');
+	precio.classList.add("card-text");
 	precio.textContent = producto.precio;
 
 	//crear boton

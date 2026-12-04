@@ -68,21 +68,29 @@ const form = document.querySelector('#formulario_productos');
 form.addEventListener('submit', (event) => {
 	event.preventDefault(); // evitar refrescar la web
 
+	//oobtengo los valores del form 
 	const nombre = form.querySelector('#input_nombre').value.trim();
 	const precio = Number(form.querySelector('#input_precio').value.trim());
 	const imagen = form.querySelector('#input_imagen').value.trim();
 	let product;
+
+	//si la imagen esta vacia, llamo al constructor sin ella
 	if (imagen === "") {
 		product = new Product(nombre, precio);
 	}
 	else {
 		product = new Product(nombre, precio, imagen);
 	}
+
+	//añado producto al array (obviable)
 	array_productos.push(product);
+	//creo el HTML de la tarjeta
 	const new_tarjeta = crear_tarjeta(product);
 	console.log(new_tarjeta);
 
+	//obtengo el row de cols de tarjetas
 	const row_products = document.querySelector("#row_productos");
+	//añado el HTML de la tarjeta que he creado al row de tarjetas
 	row_products.append(new_tarjeta);
 	form.reset();
 })

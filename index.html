@@ -42,12 +42,16 @@
             <input id="input_imagen" class="form-control" placeholder="static/img/products/">
         </div>
         <div class="col-12 col-md-6 col-lg-4">
+            <label for="input_json" class="form-label">Importar productos de JSON:</label>
+            <input id="input_json" type="file" accept=".json,application/json" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
             <button class="btn btn-primary w-100">Añadir</button>
         </div>
     </div>
 </form> 
     <div id="lista_productos" class="container my-4">
-        <div class="row g-5">
+        <div id="row_productos" class="row g-5">
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card" name="abrigo1">
                     <img src="/static/img/products/eugoods_57_489429_3x4.avif" class="card-img-top" alt="...">

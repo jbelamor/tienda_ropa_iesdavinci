@@ -63,3 +63,26 @@ for (product of array_productos) {
     row_products.append(new_card);
 }
 
+const form = document.querySelector('#formulario_productos');
+
+form.addEventListener('submit', (event) => {
+	event.preventDefault(); // evitar refrescar la web
+
+	const nombre = form.querySelector('#input_nombre').value.trim();
+	const precio = Number(form.querySelector('#input_precio').value.trim());
+	const imagen = form.querySelector('#input_imagen').value.trim();
+	let product;
+	if (imagen === "") {
+		product = new Product(nombre, precio);
+	}
+	else {
+		product = new Product(nombre, precio, imagen);
+	}
+	array_productos.push(product);
+	const new_tarjeta = crear_tarjeta(product);
+	console.log(new_tarjeta);
+
+	const row_products = document.querySelector("#row_productos");
+	row_products.append(new_tarjeta);
+	form.reset();
+})

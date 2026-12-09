@@ -105,7 +105,7 @@ form_import_json.addEventListener('submit', async (event) => {
 	const content_json = JSON.parse(content)
 	console.log(content_json);
 	content_json.forEach(producto => { //aqui se han perdido
-		anadir_producto(producto.nombre, producto.precio, producto.ruta_imagen);
+		anadir_producto(producto.nombre, producto.precio, producto.imagen);
 	})
 	form_import_json.reset();
 })

@@ -1,5 +1,7 @@
 let product_id = 0;
 let array_productos = [];
+const form_manual = document.querySelector('#formulario_productos');
+const form_import_json = document.querySelector('#form_importar');
 
 class Product {
     constructor(nombre, precio, ruta_imagen="static/img/products/no_image.jpg") {
@@ -63,17 +65,8 @@ for (product of array_productos) {
     row_products.append(new_card);
 }
 
-const form = document.querySelector('#formulario_productos');
-
-form.addEventListener('submit', (event) => {
-	event.preventDefault(); // evitar refrescar la web
-
-	//oobtengo los valores del form 
-	const nombre = form.querySelector('#input_nombre').value.trim();
-	const precio = Number(form.querySelector('#input_precio').value.trim());
-	const imagen = form.querySelector('#input_imagen').value.trim();
+function anadir_producto(nombre, precio, imagen) {
 	let product;
-
 	//si la imagen esta vacia, llamo al constructor sin ella
 	if (imagen === "") {
 		product = new Product(nombre, precio);
@@ -84,13 +77,35 @@ form.addEventListener('submit', (event) => {
 
 	//añado producto al array (obviable)
 	array_productos.push(product);
+
 	//creo el HTML de la tarjeta
 	const new_tarjeta = crear_tarjeta(product);
-	console.log(new_tarjeta);
-
 	//obtengo el row de cols de tarjetas
 	const row_products = document.querySelector("#row_productos");
 	//añado el HTML de la tarjeta que he creado al row de tarjetas
 	row_products.append(new_tarjeta);
-	form.reset();
+}
+
+form_manual.addEventListener('submit', (event) => {
+	event.preventDefault(); // evitar refrescar la web
+
+	//oobtengo los valores del form 
+	const nombre = form_manual.querySelector('#input_nombre').value.trim();
+	const precio = Number(form_manual.querySelector('#input_precio').value.trim());
+	const imagen = form_manual.querySelector('#input_imagen').value.trim();
+	
+	anadir_producto(nombre, precio, imagen);
+	form_manual.reset();
+})
+
+form_import_json.addEventListener('submit', async (event) => {
+	event.preventDefault(); // evitar refrescar la web
+	const input_file = form_import_json.querySelector('#input_importar').files[0];
+	const content = await input_file.text(); //el contenido en string del json
+	const content_json = JSON.parse(content)
+	console.log(content_json);
+	content_json.forEach(producto => { //aqui se han perdido
+		anadir_producto(producto.nombre, producto.precio, producto.ruta_imagen);
+	})
+	form_import_json.reset();
 })

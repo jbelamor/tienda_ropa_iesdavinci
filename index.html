@@ -27,29 +27,42 @@
             </div>
         </div>
     </nav>
-    <form id="formulario_productos" class="container my-4">
-    <div class="row g-3">
-        <div class="col-12 col-md-6 col-lg-4">
-            <label for="input_nombre" class="form-label">Nombre:</label>
-            <input id="input_nombre" class="form-control" required>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-            <label for="input_precio" class="form-label">Precio:</label>
-            <input id="input_precio" type="number" step="0.01" class="form-control" required>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-            <label for="input_imagen" class="form-label">Ruta imagen:</label>
-            <input id="input_imagen" class="form-control" placeholder="static/img/products/">
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-            <label for="input_json" class="form-label">Importar productos de JSON:</label>
-            <input id="input_json" type="file" accept=".json,application/json" class="form-control">
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-            <button class="btn btn-primary w-100">Añadir</button>
+    <div class="container my-4">
+        <div class="d-flex flex-column flex-md-row gap-4">
+            <form id="formulario_productos" class="flex-fill">
+            <h5>Añadir a mano</h5>
+            <div class="mb-3">
+                <label for="input_nombre" class="form-label">Nombre</label>
+                <input id="input_nombre" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="input_precio" class="form-label">Precio</label>
+                <div class="input-group">
+                <input id="input_precio" type="number" class="form-control" min="0.01" step="0.01" required>
+                <span class="input-group-text">€</span>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="input_imagen" class="form-label">Ruta de la imagen</label>
+                <input id="input_imagen" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">Añadir producto</button>
+            </form>
+
+            <div class="vr d-none d-md-block"></div>
+            <hr class="d-md-none">
+
+            <form id="form-importar" class="flex-fill">
+            <h5>Importar desde JSON</h5>
+            <div class="mb-3">
+                <label for="input_importar" class="form-label">Fichero de productos</label>
+                <input id="input_importar" type="file" accept=".json,application/json" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-outline-primary">Importar productos</button>
+            </form>
+
         </div>
     </div>
-</form> 
     <div id="lista_productos" class="container my-4">
         <div id="row_productos" class="row g-5">
             <div class="col-12 col-md-6 col-lg-4">
